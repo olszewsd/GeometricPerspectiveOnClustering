@@ -5,32 +5,32 @@ r2Coefficient <- function(X, k = 10) {
   X <- as.matrix(X)
   n <- nrow(X)
   
-  macierz_euklidesa <- as.matrix(dist(X, method = "euclidean"))
+  euclideanMatrix <- as.matrix(dist(X, method = "euclidean"))
   
-  knn_res <- FNN::get.knn(X, k = k)
+  knnRes <- FNN::get.knn(X, k = k)
   
-  krawedzie <- data.frame(
+  edges <- data.frame(
     od = rep(1:n, each = k),
-    do = as.vector(t(knn_res$nn.index)),
-    waga = as.vector(t(knn_res$nn.dist))
+    do = as.vector(t(knnRes$nn.index)),
+    weight = as.vector(t(knnRes$nn.dist))
   )
   
-  g <- graph_from_data_frame(krawedzie[, c("od", "do")], directed = FALSE)
-  E(g)$weight <- krawedzie$waga
+  g <- graph_from_data_frame(edges[, c("od", "do")], directed = FALSE)
+  E(g)$weight <- edges$weight
   
   g <- simplify(g, edge.attr.comb = "min")
   
-  macierz_geodezyjna <- distances(g, algorithm = "dijkstra")
+  geodesicMatrix <- distances(g, algorithm = "dijkstra")
   
-  wektor_euklidesa <- macierz_euklidesa[lower.tri(macierz_euklidesa)]
-  wektor_geodezyjny <- macierz_geodezyjna[lower.tri(macierz_geodezyjna)]
+  euclideanVector <- euclideanMatrix[lower.tri(euclideanMatrix)]
+  geodesicVector <- geodesicMatrix[lower.tri(geodesicMatrix)]
   
-  poprawne_indeksy <- is.finite(wektor_geodezyjny)
-  wektor_euklidesa <- wektor_euklidesa[poprawne_indeksy]
-  wektor_geodezyjny <- wektor_geodezyjny[poprawne_indeksy]
+  correctIndices <- is.finite(geodesicVector)
+  euclideanVector <- euclideanVector[correctIndices]
+  geodesicVector <- geodesicVector[correctIndices]
   
-  model <- lm(wektor_euklidesa ~ wektor_geodezyjny)
-  r_kwadrat <- summary(model)$r.squared
+  model <- lm(euclideanVector ~ geodesicVector)
+  r2 <- summary(model)$r.squared
   
-  return(r_kwadrat)
+  return(r2)
 }
