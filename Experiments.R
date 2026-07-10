@@ -9,7 +9,7 @@ library(densityClust)
 K <- length(unique(true_labels))
 D <- dist(X)
 
-evaluate_clustering <- function(labels, X, truth) {
+evaluateClustering <- function(labels, X, truth) {
   labels <- as.integer(as.factor(labels))
   if (any(labels == 0))
     labels[labels == 0] <- max(labels) + 1
@@ -30,25 +30,25 @@ evaluate_clustering <- function(labels, X, truth) {
 
 results <- data.frame()
 
-hc_complete <- hclust(D, method = "complete")
-cl_complete <- cutree(hc_complete, k = K)
+hcComplete <- hclust(D, method = "complete")
+clComplete <- cutree(hcComplete, k = K)
 
 results <- rbind(
   results,
   cbind(
     Method = "HC Complete",
-    t(evaluate_clustering(cl_complete, X, true_labels))
+    t(evaluateClustering(cl_complete, X, trueLabels))
   )
 )
 
-hc_single <- hclust(D, method = "single")
-cl_single <- cutree(hc_single, k = K)
+hcSingle <- hclust(D, method = "single")
+clSingle <- cutree(hc_single, k = K)
 
 results <- rbind(
   results,
   cbind(
     Method = "HC Single",
-    t(evaluate_clustering(cl_single, X, true_labels))
+    t(evaluateClustering(cl_single, X, trueLabels))
   )
 )
 
@@ -58,7 +58,7 @@ results <- rbind(
   results,
   cbind(
     Method = "GMM",
-    t(evaluate_clustering(
+    t(evaluateClustering(
       gmm$classification,
       X,
       true_labels
@@ -78,10 +78,10 @@ results <- rbind(
   results,
   cbind(
     Method = "K-means",
-    t(evaluate_clustering(
+    t(evaluateClustering(
       km$cluster,
       X,
-      true_labels
+      trueLabels
     ))
   )
 )
@@ -99,10 +99,10 @@ results <- rbind(
   results,
   cbind(
     Method = paste0("DBSCAN eps=", eps1),
-    t(evaluate_clustering(
+    t(evaluateClustering(
       db1$cluster,
       X,
-      true_labels
+      trueLabels
     ))
   )
 )
@@ -123,10 +123,10 @@ results <- rbind(
   results,
   cbind(
     Method = paste0("DBSCAN eps=", eps2),
-    t(evaluate_clustering(
+    t(evaluateClustering(
       db2$cluster,
       X,
-      true_labels
+      trueLabels
     ))
   )
 )
@@ -145,10 +145,10 @@ results <- rbind(
   results,
   cbind(
     Method = "OPTICS",
-    t(evaluate_clustering(
-      opt_clusters,
+    t(evaluateClustering(
+      optClusters,
       X,
-      true_labels
+      trueLabels
     ))
   )
 )
@@ -160,10 +160,10 @@ results <- rbind(
   results,
   cbind(
     Method = "Density Peak",
-    t(evaluate_clustering(
+    t(evaluateClustering(
       dc$clusters,
       X,
-      true_labels
+      trueLabels
     ))
   )
 )
@@ -179,7 +179,7 @@ results_long <- melt(
 )
 
 ggplot(
-  results_long,
+  resultsLong,
   aes(
     x = Method,
     y = value,
@@ -197,7 +197,7 @@ ggplot(
     y = "Score"
   ) +
   theme(
-    axis.text.x = element_text(
+    axis.text.x = elementText(
       angle = 45,
       hjust = 1
     )
@@ -227,8 +227,8 @@ ggplot(
 
 par(mfrow = c(1, 2))
 
-plot(hc_complete)
+plot(hcComplete)
 
-plot(hc_single)
+plot(hcSingle)
 
 par(mfrow = c(1, 1))
