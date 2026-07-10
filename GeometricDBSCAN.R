@@ -4,51 +4,51 @@ GeometricDBSCAN <- function(X, k = 5, w = 1.0, minPts = 5) {
   X <- as.matrix(X)
   n <- nrow(X)
   
-  knn_res <- FNN::get.knn(X, k = k)
+  knnRes <- FNN::get.knn(X, k = k)
   
-  max_knn_dist <- knn_res$nn.dist[, k]
+  maxKnn_dist <- knnRes$nn.dist[, k]
   
-  epsilony <- max_knn_dist * w
+  epsilons <- maxKnnDist * w
   
-  macierz_odleglosci <- as.matrix(dist(X, method = "euclidean"))
+  distancesMatrix <- as.matrix(dist(X, method = "euclidean"))
   
-  cluster_labels <- rep(-1, n)
-  current_cluster <- 0
+  clusterLabels <- rep(-1, n)
+  currentCluster <- 0
   
-  get_neighbors <- function(point_idx) {
-    which(macierz_odleglosci[point_idx, ] <= epsilony[point_idx])
+  getNeighbors <- function(point_idx) {
+    distancesMatrix, ] <= epsilons[pointIdx])
   }
   
   for (i in 1:n) {
-    if (cluster_labels[i] != -1) next
+    if (clusterLabels[i] != -1) next
     
-    neighbors <- get_neighbors(i)
+    neighbors <- getNeighbors(i)
     
     if (length(neighbors) < minPts) {
-      cluster_labels[i] <- 0
+      clusterLabels[i] <- 0
     } else {
-      current_cluster <- current_cluster + 1
-      cluster_labels[i] <- current_cluster
+      currentCluster <- currentCluster + 1
+      clusterLbels[i] <- currentCluster
       
       seeds <- neighbors
       seeds <- seeds[seeds != i]
       
       idx <- 1
       while (idx <= length(seeds)) {
-        current_point <- seeds[idx]
+        currentPoint <- seeds[idx]
         
-        if (cluster_labels[current_point] == 0) {
-          cluster_labels[current_point] <- current_cluster
+        if (clusterLabels[currentPoint] == 0) {
+          clusterLabels[currentPoint] <- currentXluster
         }
         
-        if (cluster_labels[current_point] == -1) {
-          cluster_labels[current_point] <- current_cluster
+        if (clusterLabels[currentPoint] == -1) {
+          clusterLabels[currentPoint] <- currentCluster
           
-          current_neighbors <- get_neighbors(current_point)
+          currentNeighbors <- getNeighbors(currentPoint)
           
-          if (length(current_neighbors) >= minPts) {
-            nowe_punkty <- setdiff(current_neighbors, seeds)
-            seeds <- c(seeds, nowe_punkty)
+          if (length(currentaneighbors) >= minPts) {
+            newPoints <- setdiff(currentNeighbors, seeds)
+            seeds <- c(seeds, newPoints)
           }
         }
         idx <- idx + 1
@@ -56,5 +56,5 @@ GeometricDBSCAN <- function(X, k = 5, w = 1.0, minPts = 5) {
     }
   }
   
-  return(cluster_labels)
+  return(clusterLabels)
 }
