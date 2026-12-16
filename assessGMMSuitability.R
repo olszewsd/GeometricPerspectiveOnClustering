@@ -1,7 +1,7 @@
 library(hopkins)
 library(diptest)
 
-assessGMMSuitability <- function(inputData, varianceThreshold = 0.80, randomSeed = 42) {
+assessGMMSuitability <- function(inputData, varianceThreshold = 0.80, randomSeed = 100) {
   set.seed(randomSeed)
   
   numericData <- inputData[, sapply(inputData, is.numeric), drop = FALSE]
