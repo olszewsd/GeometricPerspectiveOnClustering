@@ -1,6 +1,7 @@
 Implementation of Riemannian DBSCAN:
 
 1.) FitRBF.R -- models a manifold using Radial Basis Functions (RBFs) to subsequently approximate the Riemann metric tensor.
+
 2.) gRBF.R -- approximates the Riemann metric tensor using RBFs fitting.
 3.) ChristoffelSymbol -- calculates the Christoffel symbols based on the Riemann metric tensor to subsequently obtain the Ricci scalar curvature.
 4.) RicciScalarCurvature.R -- calculates the Ricci scalar curvature as the trace of the Ricci curvature tensor being a simplification of the Riemann curvature tensor.
