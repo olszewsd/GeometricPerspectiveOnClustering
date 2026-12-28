@@ -16,32 +16,29 @@ gRBF <- function(x, modelRBF) {
   return(list(metric = metric, jacobian = jacobian))
 }
 
-modelRBF <- readRDS("modelRBF.rds")
+computeDiscreteMetricField <- function(modelRBF) {
+  centers <- modelRBF$centers
+  numPoints <- nrow(centers)
+  metricField <- lapply(1:numPoints, function(i) {
+    pt <- centers[i, ]
+    res <- gRBF(pt, modelRBF)
+    list(
+      index = i,
+      localCoords = pt,
+      metric = res$metric,
+      jacobian = res$jacobian
+    )
+  })
+  return(metricField)
+}
 
-xTest <- c(pi / 3, pi / 4)
-metricResult <- gRBF(xTest, modelRBF)
-gApprox <- metricResult$metric
+args <- commandArgs(trailingOnly = TRUE)
+modelPath <- if (length(args) >= 1) args[1] else "modelRBF.rds"
+outputPath <- if (length(args) >= 2) args[2] else "discreteMetricField.rds"
 
-gExact <- matrix(c(
-  1, 0,
-  0, sin(xTest[1])^2
-), nrow = 2, byrow = TRUE)
+modelRBF <- readRDS(modelPath)
+discreteMetricField <- computeDiscreteMetricField(modelRBF)
+saveRDS(discreteMetricField, file = outputPath)
 
-print(round(gApprox, 6))
-print(round(gExact, 6))
-print(norm(gApprox - gExact, type = "F"))
-
-gridTheta <- seq(0.5, pi - 0.5, length.out = 5)
-gridPhi <- seq(0.5, 2 * pi - 0.5, length.out = 5)
-gridPoints <- as.matrix(expand.grid(theta = gridTheta, phi = gridPhi))
-
-discreteMetricField <- lapply(1:nrow(gridPoints), function(i) {
-  pt <- gridPoints[i, ]
-  list(
-    coords = pt,
-    g = gRBF(pt, modelRBF)$metric
-  )
-})
-
-print(round(discreteMetricField[[13]]$coords, 3))
-print(round(discreteMetricField[[13]]$g, 5))
+print(discreteMetricField[[1]]$localCoords)
+print(round(discreteMetricField[[1]]$metric, 6))
