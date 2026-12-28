@@ -29,4 +29,6 @@ Plots of Dunn index versus the number of neighbors k in the k-NN graph:
 
 Experimental research:
 
-Experiements.R -- evaluations.
+Experiements.R -- experimental evaluations on a given dataset with a possibility to include an external clustering method from an R script, e.g., any modern clustering method or the Riemannian and geodesic DBSCAN algorithms. After clustering, the data is projected onto a two-dimensional space using the t-SNE dimensionality reduction method, and the clustering results are visualized. The values of the Adjusted Mutual Information (AMI) and the Dunn index are reported. The AMI and Dunn index values are computed fot the clustering in the original data space -- before dimensionality reduction.
+
+ExperimentsOptional.R -- optional experiments.
