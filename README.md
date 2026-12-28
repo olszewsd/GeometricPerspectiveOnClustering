@@ -11,7 +11,7 @@ Implementation of geodesic DBSCAN:
 
 Both implementations finally use:
 
-6.) GeometricDBSCAN.R -- switches between Riemannian and geodesic DBSCAN depending on the user choice and calculates the epsilon parameter either in the Riemannian or geodesic manner.
+6.) GeometricDBSCAN.R -- DBSCAN with epsilon set on the basis of the k-NN graph inclusing the curvature. If the curvature is computed using the Riemannian--Ricci approach, one obtains the Riemannian DBSCAN version, and if the curvature is computed on the basis of the geodesic curvature estimation, one obtains the geodesic DBSCAN method. In other words, GeometricDBSCAN.R script switches between Riemannian and geodesic DBSCAN depending on the choice of the curvature estimation technique.
 
 Implementation of modern clustering reference methods:
 
