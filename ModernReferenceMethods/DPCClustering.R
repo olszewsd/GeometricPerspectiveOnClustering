@@ -6,7 +6,7 @@ DPCClustering <- function(X, k_clusters, dc_percent = 0.02, dist_method = "eucli
   }
   
   n <- nrow(dist_mat)
-  if (n < k_clusters) stop("Liczba obserwacji musi byæ wiêksza lub równa k_clusters.")
+  if (n < k_clusters) stop("Liczba obserwacji musi byÃ¦ wiÃªksza lub rÃ³wna k_clusters.")
   
   upper_dists <- dist_mat[upper.tri(dist_mat)]
   dc <- as.numeric(quantile(upper_dists, probs = dc_percent))
