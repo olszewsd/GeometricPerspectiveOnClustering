@@ -25,7 +25,7 @@ Prediction of Gaussian-Mixture-Model-based (GMM-based) clustering suitability:
 
 Plots of Dunn index versus the number of neighbors k in the k-NN graph:
 
-<DatasetName>Dunnk.R -- the script drawing the graphs of the Dunn index as a function of k.
+{DatasetName}Dunnk.R -- the script drawing the graphs of the Dunn index as a function of k.
 
 Experimental research:
 
