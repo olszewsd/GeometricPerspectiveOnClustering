@@ -24,7 +24,7 @@ estimateLocalCoords <- function(manifoldData, intrinsicDim, kNeighbors = 10) {
   return(localCoords)
 }
 
-FitRBF <- function(manifoldData, intrinsicDim, kNeighbors = 10, eps = 1.0, lambda = 1e-8) {
+fitRBF <- function(manifoldData, intrinsicDim, kNeighbors = 10, eps = 1.0, lambda = 1e-8) {
   yTrain <- as.matrix(manifoldData)
   xTrain <- estimateLocalCoords(yTrain, intrinsicDim, kNeighbors)
   numSamples <- nrow(xTrain)
@@ -44,5 +44,5 @@ lambda <- if (length(args) >= 5) as.numeric(args[5]) else 1e-8
 outputPath <- if (length(args) >= 6) args[6] else "modelRBF.rds"
 
 manifoldData <- as.matrix(read.csv(inputPath))
-modelRBF <- FitRBF(manifoldData, intrinsicDim, kNeighbors, eps, lambda)
+modelRBF <- fitRBF(manifoldData, intrinsicDim, kNeighbors, eps, lambda)
 saveRDS(modelRBF, file = outputPath)
