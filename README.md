@@ -3,7 +3,9 @@ Implementation of Riemannian DBSCAN:
 1.) FitRBF.R -- models a manifold using Radial Basis Functions (RBFs) to subsequently approximate the Riemann metric tensor.
 
 2.) gRBF.R -- approximates the Riemann metric tensor using RBFs fitting.
+
 3.) ChristoffelSymbol -- calculates the Christoffel symbols based on the Riemann metric tensor to subsequently obtain the Ricci scalar curvature.
+
 4.) RicciScalarCurvature.R -- calculates the Ricci scalar curvature as the trace of the Ricci curvature tensor being a simplification of the Riemann curvature tensor.
 
 Implementation of geodesic DBSCAN:
@@ -17,7 +19,9 @@ Both implementations finally use:
 Implementation of modern clustering reference methods:
 
 7.) RSCClustering.R -- implements the Randomized discrete Sequence Clustering (RSC) algorithm (model-based clustering concept).
+
 8.) DPCClustering -- implements the Density Peak Clutering (DPC) algorithm (density-based clustering concept).
+
 9.) SNNDPCClustering.R -- implements the Shared-Nearest-Neighbor-Density-Peak-Clustering (SNN-DPC) algorithm (improvement of the DPC algorithm).
 
 Prediction of Gaussian-Mixture-Model-based (GMM-based) clustering suitability:
