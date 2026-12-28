@@ -2,7 +2,7 @@ kernelRBF <- function(r, eps) {
   exp(-(eps * r)^2)
 }
 
-fitRBF <- function(xTrain, yTrain, eps = 1.0, lambda = 1e-8) {
+FitRBF <- function(xTrain, yTrain, eps = 1.0, lambda = 1e-8) {
   numSamples <- nrow(xTrain)
   distMat <- as.matrix(dist(xTrain))
   phiMat <- kernelRBF(distMat, eps)
@@ -23,5 +23,5 @@ yTrain <- cbind(
   cos(theta)
 )
 
-modelRBF <- fitRBF(xTrain, yTrain, eps = 0.8, lambda = 1e-9)
+modelRBF <- FitRBF(xTrain, yTrain, eps = 0.8, lambda = 1e-9)
 saveRDS(modelRBF, file = "modelRBF.rds")
